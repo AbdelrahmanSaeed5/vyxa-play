@@ -8,6 +8,7 @@ import {
 import React, {
   useState as state,
   useEffect as effect,
+  useRef as ref,
   lazy,
   Suspense,
 } from "react";
@@ -641,6 +642,23 @@ function Dashboard({ user, stats }) {
     </main>
   );
 }
+// Progress must never go backwards: merge two progress records keeping the
+// best score per mission. This stops a stale save (e.g. "next mission"
+// clicked right after winning), a guest-to-account switch, or a failed
+// account sync from wiping completed missions back to 0 / 3.
+function mergeProgress(current = {}, next = {}) {
+  const scores = { ...(current.scores || {}) };
+  for (const [mission, score] of Object.entries(next.scores || {}))
+    if (Number.isFinite(score))
+      scores[mission] = Math.max(scores[mission] || 0, score);
+  return {
+    ...current,
+    ...next,
+    scores,
+    recent: [...new Set([...(next.recent || []), ...(current.recent || [])])],
+    last: next.last || current.last,
+  };
+}
 function App() {
   const route = () => location.hash.slice(1) || "home";
   const [page, R] = state(route()),
@@ -656,11 +674,31 @@ function App() {
     [menu, M] = state(false),
     [err, E] = state("");
   const stats = user?.stats || guest,
+    statsRef = ref(stats);
     candidate = /^game\d+$/.test(page) ? +page.slice(4) : -1,
     id = activeGame(candidate) ? candidate : -1;
   effect(() => {
+    statsRef.current = stats;
+  }, [stats]);
+  // Signing in (or restoring a session) merges browser progress into the
+  // account instead of replacing it, then syncs the merged record back.
+  function adoptUser(nextUser) {
+    if (!nextUser) return U(null);
+    const merged = mergeProgress(guest, nextUser.stats || {});
+    statsRef.current = merged;
+    G(merged);
+    try {
+      localStorage.setItem("vx", JSON.stringify(merged));
+    } catch {}
+    U({ ...nextUser, stats: merged });
+    if (JSON.stringify(merged.scores) !== JSON.stringify(nextUser.stats?.scores || {}))
+      api("save", { stats: merged, name: nextUser.name }).catch(() =>
+        E("Progress is saved in this browser; account sync will retry later."),
+      );
+  }
+  effect(() => {
     api("me")
-      .then((d) => U(d.user))
+      .then((d) => adoptUser(d.user))
       .catch(() => {
         U(null);
         E("Account service unavailable. Playing locally.");
@@ -674,19 +712,21 @@ function App() {
     return () => window.removeEventListener("hashchange", nav);
   }, []);
   async function save(next, name = user?.name) {
-    if (!user) {
-      G(next);
-      localStorage.setItem("vx", JSON.stringify(next));
-      return;
-    }
-    const previous = user;
-    U({ ...user, name, stats: next });
+    // Always merge with the latest progress and mirror it in this browser,
+    // so completed missions survive stale saves, logout, and sync failures.
+    const merged = mergeProgress(statsRef.current, next);
+    statsRef.current = merged;
+    G(merged);
     try {
-      await api("save", { stats: next, name });
+      localStorage.setItem("vx", JSON.stringify(merged));
+    } catch {}
+    if (!user) return;
+    U({ ...user, name, stats: merged });
+    try {
+      await api("save", { stats: merged, name });
       E("");
     } catch (e) {
-      U(previous);
-      E("Changes not synced. " + e.message);
+      E("Progress saved in this browser. Account sync failed: " + e.message);
       throw e;
     }
   }
@@ -771,7 +811,7 @@ function App() {
           <Account
             page={page === "profile" && !user ? "login" : page}
             user={user}
-            setUser={U}
+            setUser={adoptUser}
             save={save}
           />
         ) : (
