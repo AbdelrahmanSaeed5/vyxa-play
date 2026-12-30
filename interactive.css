@@ -1,0 +1,634 @@
+.ambient {
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    opacity 0.45s,
+    filter 1.4s;
+}
+.ambient.ready {
+  opacity: 1;
+}
+.visual video.cat {
+  mix-blend-mode: normal;
+  border-radius: 0;
+  transition:
+    opacity 0.5s,
+    filter 1.4s;
+}
+.cardlink,
+.cardfilm {
+  display: block;
+  color: white !important;
+  width: 100%;
+}
+.cardfilm {
+  position: relative;
+  overflow: hidden;
+}
+.cardfilm video {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: cover;
+  mask-image: linear-gradient(black 80%, transparent);
+  border-radius: 0;
+}
+.card .preview {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  border: 1px solid #ffffff36;
+  background: #070b1dc9;
+  border-radius: 30px;
+  padding: 8px 12px;
+  font-size: 13px;
+  gap: 7px;
+  backdrop-filter: blur(10px);
+}
+.card .preview svg {
+  color: #98dcff;
+  display: block;
+}
+.card small {
+  pointer-events: none;
+}
+.loading {
+  display: flex;
+  gap: 16px;
+  min-height: 42vh;
+  align-items: center;
+  justify-content: center;
+  color: #c2caff;
+}
+.loading img {
+  animation: pulse 1s alternate infinite;
+}
+@keyframes pulse {
+  to {
+    filter: drop-shadow(0 0 14px #4798ff);
+    transform: translateY(-5px);
+  }
+}
+dialog.popup {
+  position: fixed;
+  width: min(890px, 94vw);
+  background: linear-gradient(135deg, #141932, #080b19);
+  color: #fff;
+  border-radius: 22px;
+  padding: 0;
+  border: 1px solid #afbeff3d;
+  max-height: 92dvh;
+  overscroll-behavior: contain;
+  box-shadow: 0 20px 80px #0008;
+  animation: pop 0.28s ease-out;
+}
+dialog.popup::backdrop {
+  background: #01030cda;
+  backdrop-filter: blur(8px);
+}
+dialog.popup:has(.reward) {
+  width: min(470px, 92vw);
+}
+.popup > section {
+  padding: clamp(16px, 3vw, 32px);
+}
+.popup .heading {
+  align-items: center;
+  margin: 0 0 20px;
+  gap: 16px;
+}
+.popup .heading h3 {
+  margin: 0;
+  font-size: clamp(21px, 3vw, 30px);
+}
+.popup .heading button {
+  padding: 9px;
+  border-radius: 50%;
+}
+.cinema {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 5%;
+  align-items: center;
+}
+.cinema > * {
+  min-width: 0;
+}
+.cinema h3 {
+  font-size: 26px;
+  letter-spacing: -0.04em;
+  margin-top: 24px;
+}
+.cinema p {
+  margin: 10px 0 20px;
+}
+.screen {
+  background: #040615;
+  border-radius: 16px;
+  overflow: hidden;
+}
+.screen video {
+  aspect-ratio: 1;
+  cursor: pointer;
+  border-radius: 0;
+}
+.scrub {
+  padding: 9px 12px;
+  flex-wrap: nowrap;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  gap: 12px;
+}
+.scrub button {
+  border: 0;
+  background: transparent;
+  padding: 4px;
+}
+.scrub svg {
+  width: 18px;
+}
+.scrub input[type="range"] {
+  margin: 0;
+  min-width: 0;
+}
+.chapters {
+  gap: 6px;
+  margin: 16px 0;
+}
+.chapters button,
+.lab .chapters button,
+.zoom button,
+.lab .zoom button {
+  padding: 10px;
+  font-size: 13px;
+}
+button[aria-pressed="true"],
+.lessonbtn {
+  background: #28337166;
+  color: #b2e4ff;
+  border-color: #6d83f8;
+}
+.return {
+  margin: 0 0 15px;
+}
+.inspector {
+  margin: 20px auto;
+  max-width: 510px;
+}
+.inspector > .row {
+  margin-bottom: 14px;
+  color: #adb7d5;
+  font-size: 14px;
+}
+.splitview,
+.depth canvas {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 1;
+  background: #030510;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: ew-resize;
+  overflow: hidden;
+}
+.splitview canvas,
+.splitview > div {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+.splitview span {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #070920cf;
+  color: #fff;
+  padding: 6px 10px;
+  font-size: 12px;
+  border-radius: 8px;
+}
+.splitview span + span {
+  left: auto;
+  right: 12px;
+}
+.splitview i {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: 2px;
+  background: #fff;
+  box-shadow: 0 0 10px #2e89ff;
+}
+.splitview i svg {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  background: #396ff6;
+  border-radius: 50%;
+  border: 1px solid white;
+  padding: 3px;
+}
+.zoom {
+  margin-top: 14px;
+  gap: 6px;
+}
+.zoom button:last-child {
+  margin-left: auto;
+}
+.depth p {
+  margin: 8px 0;
+}
+.morph {
+  margin-top: 22px;
+}
+.stencil {
+  width: 78px;
+  aspect-ratio: 1;
+  display: grid;
+  gap: 2px;
+}
+.stencil i {
+  background: #272e46;
+  border-radius: 2px;
+}
+.stencil .lit {
+  background: #75deff;
+}
+.morph strong,
+.live {
+  color: #80e5ff;
+  font-size: 14px;
+}
+.gamehead {
+  align-items: center;
+  margin: 14px 0 25px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.gamehead h2 {
+  margin: 0;
+}
+.lab .work > section {
+  position: sticky;
+  top: 12px;
+}
+.lab .work {
+  align-items: start;
+}
+.stepsBar {
+  display: flex;
+  justify-content: space-between;
+  gap: 5px;
+  margin: 20px 0;
+}
+.stepsBar span {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: #acb4d2;
+  font-size: 12px;
+  flex: 1;
+}
+.stepsBar b {
+  width: 25px;
+  height: 25px;
+  display: grid;
+  place-items: center;
+  background: #262c43;
+  border-radius: 50%;
+}
+.stepsBar .lit b {
+  background: #426bf3;
+  color: white;
+}
+.stepsBar .lit {
+  color: #85dfff;
+}
+.meter {
+  position: relative;
+  background: #11162c;
+  height: 28px;
+  padding: 5px 12px;
+  overflow: hidden;
+  border-radius: 6px;
+  font-size: 14px;
+}
+.meter span {
+  position: relative;
+}
+.meter i {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #2544ae, #614abb);
+}
+.live {
+  margin: 8px 0 20px;
+}
+.reward {
+  display: grid;
+  place-items: center;
+  gap: 10px;
+  text-align: center;
+}
+.reward svg {
+  color: #89deff;
+  filter: drop-shadow(0 0 16px #4663fb);
+}
+.reward h2,
+.reward p {
+  margin: 0;
+}
+.reward small {
+  justify-content: center;
+}
+.progressPanel .dash button {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  padding: 14px 20px;
+  flex: 1;
+  white-space: nowrap;
+}
+.dash strong {
+  font-size: 24px;
+  font-family: var(--font);
+}
+.trackers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 5%;
+}
+.trackers a {
+  display: flex;
+  gap: 12px;
+  font-size: 13px;
+  color: #cad4ff;
+}
+.trackers a:hover {
+  color: white;
+}
+.trackers img {
+  width: 62px;
+  border-radius: 7px;
+}
+.trackers span {
+  flex: 1;
+}
+.trackers i,
+.trackers b {
+  display: block;
+  height: 5px;
+  border-radius: 8px;
+}
+.trackers i {
+  background: #262d45;
+  margin-top: 6px;
+}
+.trackers b {
+  background: linear-gradient(90deg, #584bfe, #5ce5ff);
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.99);
+  }
+}
+@media (min-width: 851px) {
+  .work > .panel:first-child {
+    max-height: calc(100dvh - 28px);
+    overflow: auto;
+    scrollbar-width: thin;
+  }
+}
+@media (max-width: 850px) {
+  .lab .work > section {
+    position: static;
+  }
+  .progressPanel .dash {
+    gap: 9px;
+  }
+  .trackers {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .progressPanel .dash button {
+    padding: 12px;
+  }
+  .progressPanel .dash small {
+    letter-spacing: 0.6px;
+  }
+}
+@media (max-width: 680px) {
+  .card .preview {
+    padding: 5px 7px;
+    font-size: 12px;
+    right: 5px;
+    top: 5px;
+    gap: 4px;
+  }
+  .cinema {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .cinema .screen,
+  .cinema .compare {
+    width: min(100%, 42dvh);
+    margin: auto;
+  }
+  .cinema h3 {
+    margin-top: 10px;
+    font-size: 22px;
+  }
+  .cinema p {
+    margin: 8px 0 14px;
+    line-height: 1.45;
+  }
+  .cinema .primary {
+    height: 45px;
+  }
+  .popup .heading {
+    margin-bottom: 12px;
+  }
+  .chapters {
+    margin: 10px 0;
+  }
+  .chapters button {
+    padding: 8px;
+  }
+  .progressPanel .dash strong {
+    font-size: 19px;
+  }
+  .trackers img {
+    width: 46px;
+  }
+  .lab .work {
+    gap: 15px;
+  }
+  .lab .frames {
+    margin: 14px 0;
+  }
+  .gamehead .row {
+    gap: 6px;
+  }
+  .gamehead h2 {
+    font-size: 31px;
+  }
+  .zoom {
+    gap: 4px;
+  }
+  .zoom button,
+  .lab .zoom button {
+    padding: 7px;
+  }
+  .card .preview svg {
+    height: 11px;
+    width: 11px;
+  }
+}
+.gamehead {
+  display: flex;
+  justify-content: space-between;
+}
+.miniresult {
+  display: none;
+}
+.popup .heading button {
+  border-radius: 50%;
+}
+@media (min-width: 720px) and (max-width: 850px) {
+  .lab .work {
+    grid-template-columns: 1.15fr 1fr;
+    gap: 14px;
+  }
+  .lab .work > section {
+    position: sticky;
+    top: 12px;
+    max-height: calc(100dvh - 30px);
+    overflow: auto;
+  }
+  .lab .work .panel {
+    padding: 14px;
+  }
+  .lab .work .row {
+    gap: 7px;
+  }
+  .lab .work button,
+  .lab .work .btn {
+    padding: 9px;
+    font-size: 13px;
+  }
+  .lab .work .frame small {
+    letter-spacing: 1px;
+  }
+}
+@media (max-width: 719px) {
+  .miniresult {
+    position: sticky;
+    top: 0;
+    background: #11162cf7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin: 0 -8px 18px;
+    padding: 8px;
+    border-radius: 12px;
+    z-index: 1;
+    box-shadow: 0 7px 16px #0004;
+  }
+  .miniresult canvas,
+  .lab .miniresult .frame canvas {
+    display: block;
+    width: min(26vw, 13vh);
+    height: auto;
+    image-rendering: pixelated;
+  }
+  .miniresult small,
+  .miniresult .frame small {
+    letter-spacing: 1px;
+    margin: 0 0 4px;
+  }
+  .miniresult span {
+    color: var(--blue);
+    font-size: 14px;
+  }
+}
+.spotmark {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  border: 2px solid #48f7c6;
+  border-radius: 50%;
+  background: #13ce8755;
+  color: white;
+  pointer-events: none;
+  font-weight: 800;
+}
+.spotgame label {
+  font-size: 13px;
+  color: #aeb6d1;
+}
+@media (min-width: 1051px) {
+  .cards:not(.limited) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .cards:not(.limited) .cardfilm img {
+    aspect-ratio: 2;
+  }
+}
+.pythonTag{display:inline-flex;align-items:center;gap:6px;color:#84dedf;font-size:12px;letter-spacing:.1em;font-weight:600}
+.gamehead .row{flex-wrap:wrap}
+
+/* Secret Signal: a focused digital evidence workstation */
+.secret-subtitle{margin:.35rem 0 0;color:#9ea9bd;font-size:14px}
+.secret-lab .gamehead{align-items:center}
+.secret-lab .work{grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr)}
+.evidence-header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.evidence-header h3{margin:4px 0;font-size:21px}
+.evidence-header>div>small,.secret-xp{color:#8aa7bf;letter-spacing:.09em;font-size:12px}
+.signal-chip{display:inline-flex;gap:6px;align-items:center;border:1px solid #317b8e;background:#0f303b;padding:7px 10px;border-radius:8px;font-size:12px;letter-spacing:.09em;color:#9deef2;white-space:nowrap}
+.secret-lab .frame canvas{aspect-ratio:1;max-width:100%;object-fit:contain;background:#040914}
+.pixel-readout{margin-top:16px;background:#0b1425;border:1px solid #274058;border-radius:12px;padding:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pixel-readout p{margin:5px 0 0;font-size:14px}
+.pixel-bits{display:flex;gap:4px}
+.pixel-bits span{display:flex;flex-direction:column;align-items:center;min-width:24px;gap:4px;padding:5px 3px;background:#111e31;border-radius:5px;border:1px solid #283b53;color:#b3c7df}
+.pixel-bits span.selected{background:#155963;color:#c9fff9;border-color:#67dce5}
+.pixel-bits span small{font-size:11px}
+.pixel-bits strong{font-size:15px;font-family:monospace}
+.scan-status{display:flex;flex-direction:column;gap:7px;margin-top:16px}
+.scan-status span{font-size:15px;color:#a9dfe7}
+.secret-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.secret-metrics>div{background:#0b1425;border:1px solid #273a52;border-radius:10px;padding:11px;display:flex;flex-direction:column;gap:6px}
+.secret-metrics strong{font-size:18px;color:#b5f3f4;font-variant-numeric:tabular-nums}
+.secret-control h3{margin:16px 0 8px;font-size:24px}
+.secret-control p{line-height:1.55}
+.secret-weight-label{font-size:12px;letter-spacing:.08em;color:#a2bbd1;margin-top:18px}
+.bit-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.bit-grid .bit{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:1px solid #344a64;background:#111d30;padding:9px 3px;border-radius:10px;min-height:77px}
+.bit-grid .bit small{font-size:11px;color:#9cadc5;font-weight:600}
+.bit-grid .bit strong{font-size:25px;line-height:1;font-variant-numeric:tabular-nums;color:#eef5fc}
+.bit-grid .bit span{font-size:12px;color:#86aac9}
+.bit-grid .bit.selected{background:#154551;border-color:#58e0e6;box-shadow:inset 0 0 0 1px #58e0e655;color:#a0ffff}
+.bit-grid .bit.selected strong{color:#a0ffff}
+.bit-grid .bit i{position:absolute;width:6px;height:6px;right:8px;top:9px;border-radius:100%;background:#72e1d8}
+.bit-legend{display:flex;justify-content:space-between;font-size:11px;color:#8ca3bd;margin:6px 0 16px;gap:8px}
+.secret-answer{display:flex;flex-direction:column;gap:7px;margin:16px 0;color:#c6d5e5;font-size:14px;font-weight:600}
+.secret-answer input{width:100%;font-family:monospace;letter-spacing:.22em;font-size:19px;color:white;background:#0c1527;border:1px solid #435c7c;border-radius:9px;padding:12px}
+.secret-budget,.secret-feedback,.secret-hint{padding:12px;border-radius:8px;background:#162438;border:1px solid #3c526d;margin:14px 0;font-size:14px}
+.secret-budget span{color:#b7eeee;font-weight:600}
+.secret-budget p{margin:6px 0 0;font-size:13px}
+.secret-feedback.error{border-color:#a46775;background:#401e2a;color:#ffbfc9}
+.secret-feedback.success{border-color:#44887e;background:#113b36;color:#b2f4dd}
+.secret-control .primary{width:100%;margin-top:10px}
+.secret-xp{display:block;text-align:center;margin-top:10px}
+@media(max-width:760px){.secret-lab .work{grid-template-columns:1fr}.secret-metrics{grid-template-columns:repeat(2,1fr)}.evidence-header{flex-wrap:wrap}.secret-lab .gamehead{align-items:flex-start}}
+.secret-lab .evidence-panel{max-height:none;overflow:visible;align-self:start}
