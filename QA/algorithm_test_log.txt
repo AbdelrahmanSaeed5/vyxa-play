@@ -1,0 +1,9 @@
+PASS 1 3 missions
+PASS 3 3 missions
+PASS 5 3 missions
+PASS 6 3 missions
+PASS 7 3 missions
+PASS 8 3 missions
+PASS 12 3 missions
+Known-input checks PASS
+Secret Signal: all 6 clue cases, bit masks, validation, reconstruction and metrics PASS
