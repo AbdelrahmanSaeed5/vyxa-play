@@ -674,7 +674,7 @@ function App() {
     [menu, M] = state(false),
     [err, E] = state("");
   const stats = user?.stats || guest,
-    statsRef = ref(stats);
+    statsRef = ref(stats),
     candidate = /^game\d+$/.test(page) ? +page.slice(4) : -1,
     id = activeGame(candidate) ? candidate : -1;
   effect(() => {
