@@ -42,7 +42,7 @@ export default function Game({id,stats,save}){
   const match=100*(1-diff/(255*256*256*3));
   const matches=options.filter((_,j)=>p[j]===goal[j]).length,stage=wrong<0&&!diff?2:matches>0?1:0;
   function check(){SC(true);
-    if(wrong>=0||diff)return M(wrong<0?"Compare the result again.":(typeof goal[wrong]==="number"&&!Array.isArray(controls[id][wrong][1])?(p[wrong]<goal[wrong]?"Increase ":"Decrease "):"Change ")+options[wrong]+". "+tasks[id][level]);
+    if(wrong>=0||diff)return M("Not complete yet — the mission counts only on an exact match. "+(wrong<0?"Compare the result again.":(typeof goal[wrong]==="number"&&!Array.isArray(controls[id][wrong][1])?(p[wrong]<goal[wrong]?"Increase ":"Decrease "):"Change ")+options[wrong]+". "+tasks[id][level]));
     const score=100+level*50-hint*10;save({...stats,last:[id,level],scores:{...stats.scores,[key]:Math.max(stats.scores?.[key]||0,score)}}).catch(()=>{});W(score)
   }
   function point(e){const r=e.currentTarget.getBoundingClientRect(),x=Math.max(0,Math.min(255,Math.floor(256*(e.clientX-r.left)/Math.max(1,r.width)))),y=Math.max(0,Math.min(255,Math.floor(256*(e.clientY-r.top)/Math.max(1,r.height)))),i=4*(y*256+x);I("("+x+", "+y+") RGB "+(before?source:my).slice(i,i+3).join(" · "))}

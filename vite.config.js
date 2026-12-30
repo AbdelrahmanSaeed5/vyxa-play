@@ -7,7 +7,7 @@ export default {
     {
       name: "local",
       configureServer(server) {
-        const db = new DatabaseSync(":memory:");
+        const db = new DatabaseSync("vyxa.db");
         db.exec(readFileSync("drizzle/0000_players.sql", "utf8"));
         server.middlewares.use("/api", async (req, res) => {
           let body = "";

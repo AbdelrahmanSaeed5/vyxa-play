@@ -5,3 +5,5 @@ backup-before-redesign/
 backup-before-pictures/
 *.js.txt
 .DS_Store
+*.db
+*.db-journal
