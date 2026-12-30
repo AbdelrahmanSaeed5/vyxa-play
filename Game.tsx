@@ -17,14 +17,14 @@ function Chart({data}){
 }
 export default function Game({id,stats,save}){
   const quiet=useReducedMotion();
-  const [level,L]=state(stats.last?.[0]===id?Math.min(2,stats.last[1]):0),[p,P]=state(initial[id]),[a,A]=state(null),[ready,R]=state(false),[error,E]=state(""),[retry,Q]=state(0),[view,mode]=state("pair"),[before,V]=state(false),[tutorial,show]=state(false),[hint,H]=state(0),[won,W]=state(0),[note,M]=state(""),[inspect,I]=state(""),[other,O]=state(null);
+  const [level,L]=state(stats.last?.[0]===id?Math.min(2,stats.last[1]):0),[p,P]=state(initial[id]),[a,A]=state(null),[ready,R]=state(false),[error,E]=state(""),[retry,Q]=state(0),[view,mode]=state("pair"),[before,V]=state(false),[tutorial,show]=state(false),[hint,H]=state(0),[won,W]=state(0),[note,M]=state(""),[inspect,I]=state(""),[other,O]=state(null),[checked,SC]=state(false);
   const goal=targets[id][level],key=id+"-"+level;
   useEffect(()=>{
     let active=true;E("");
     Promise.all([loadSource(),initPython()]).then(([x])=>{if(active){A(x);R(true)}}).catch(()=>active&&E("Python engine could not start. Check your internet connection and retry."));
     return ()=>{active=false};
   },[retry]);
-  function reset(l=level){L(l);P(initial[id]);H(0);W(0);M("");V(false);I("");mode("pair");O(null)}
+  function reset(l=level){L(l);P(initial[id]);H(0);W(0);M("");V(false);I("");mode("pair");O(null);SC(false)}
   async function upload(e){
     const file=e.target.files[0];if(!file)return;e.target.value="";
     if(file.size>20000000)return E("Choose an image under 20 MB.");
@@ -41,16 +41,16 @@ export default function Game({id,stats,save}){
   let diff=0;for(let i=0;i<my.length;i++)diff+=Math.abs(my[i]-target[i]);
   const match=100*(1-diff/(255*256*256*3));
   const matches=options.filter((_,j)=>p[j]===goal[j]).length,stage=wrong<0&&!diff?2:matches>0?1:0;
-  function check(){
+  function check(){SC(true);
     if(wrong>=0||diff)return M(wrong<0?"Compare the result again.":(typeof goal[wrong]==="number"&&!Array.isArray(controls[id][wrong][1])?(p[wrong]<goal[wrong]?"Increase ":"Decrease "):"Change ")+options[wrong]+". "+tasks[id][level]);
     const score=100+level*50-hint*10;save({...stats,last:[id,level],scores:{...stats.scores,[key]:Math.max(stats.scores?.[key]||0,score)}}).catch(()=>{});W(score)
   }
   function point(e){const r=e.currentTarget.getBoundingClientRect(),x=Math.max(0,Math.min(255,Math.floor(256*(e.clientX-r.left)/Math.max(1,r.width)))),y=Math.max(0,Math.min(255,Math.floor(256*(e.clientY-r.top)/Math.max(1,r.height)))),i=4*(y*256+x);I("("+x+", "+y+") RGB "+(before?source:my).slice(i,i+3).join(" · "))}
-  function update(index,value){P(p.map((x,j)=>j===index?value:x));V(false);I("");M("")}
+  function update(index,value){P(p.map((x,j)=>j===index?value:x));V(false);I("");M("");SC(false)}
   return <main className="lab">
     <a href="#dashboard"><ArrowLeft size={16}/> Dashboard</a>
     <div className="gamehead"><div><small className="pythonTag"><Code2 size={15}/> PYTHON · NUMPY</small><h2>{titles[id]}</h2></div><div className="row"><button className="lessonbtn" onClick={()=>show(true)}><Play size={14} fill="currentColor"/> Video guide · 12s</button><a className="btn secondary" href={"/python/"+pythonFiles[id]+".py"} download><Download size={15}/> Python source</a></div></div>
-    {tutorial&&<Tutor id={id} from={hint?level:0} close={()=>show(false)} apply={settings=>{P(settings);V(false);I("");M("Guide settings applied.")}}/>}
+    {tutorial&&<Tutor id={id} from={hint?level:0} close={()=>show(false)} apply={settings=>{P(settings);V(false);I("");M("Guide settings applied.");SC(false)}}/>}
     <div className="row">{levels.map((l,i)=><button key={l} className={i===level?"active":""} onClick={()=>{reset(i);save({...stats,last:[id,i]}).catch(()=>{})}}>{stats.scores?.[id+"-"+i]?"✓ ":""}{l}</button>)}</div>
     <details><summary>How to play · {topics[id]}</summary><p>{lessons[id][1]} {lessons[id][2]}</p><div className="frames tutorial"><Frame data={source} title="Source"/><Frame data={example} title={chapterData[id][0][2]}/></div><p>Each hint costs 10 XP. Images are center-cropped to 256 × 256. All effects are computed in Python in your browser.</p><a href="/python/vyxa-python.zip" download>Download all Python files and study guide</a></details>
     <motion.div key={level} initial={quiet?false:{opacity:.45,y:10}} animate={{opacity:1,y:0}} className="work">
@@ -67,14 +67,14 @@ export default function Game({id,stats,save}){
         {quality&&<div className="row"><span>MSE {quality[0].toFixed(1)}</span><span>PSNR {quality[1].toFixed(2)} dB</span><span>Global SSIM {quality[2].toFixed(3)}</span></div>}
         {view==="pair"&&<p>{inspect||"Inspect a pixel by pointing at the image."}</p>}
         {id===6&&<button onClick={()=>O(other?null:my)}>{other?"Return to target":"Pin map for comparison"}</button>}
-        <small>Pixel similarity · {diff?Math.min(99.99,match).toFixed(2):100}%</small><progress max="100" value={match}/>
+        {checked?<><small>Pixel similarity · {diff?Math.min(99.99,match).toFixed(2):100}%</small><progress max="100" value={match}/></>:<small>Pixel similarity · hidden until you check</small>}
       </section>
       <aside className="panel">
-        <div className="miniresult"><Frame data={my} title="Result"/><Frame data={target} title="Target"/><span>{(diff?Math.min(99.9,match):100).toFixed(1)}%</span></div>
+        <div className="miniresult"><Frame data={my} title="Result"/><Frame data={target} title="Target"/><span>{checked?(diff?Math.min(99.9,match):100).toFixed(1)+"%":"?"}</span></div>
         <small>Mission 0{level+1} / 03 · {100+level*50-hint*10} XP</small>
         <div className="stepsBar">{["Tune controls","Match target","Check result"].map((s,i)=><span key={s} className={i<=stage?"lit":""}><b>{i<stage?"✓":i+1}</b>{s}</span>)}</div>
         <h3>{lessons[id][0]}</h3><p>{tasks[id][level]} Match the reference result.</p>
-        <div className="meter"><motion.i animate={{width:match+"%"}} transition={{duration:quiet?0:.18}}/><span>{diff?Math.min(99.9,match).toFixed(1):100}% similar</span></div>
+        {checked?<div className="meter"><motion.i animate={{width:match+"%"}} transition={{duration:quiet?0:.18}}/><span>{diff?Math.min(99.9,match).toFixed(1):100}% similar</span></div>:<div className="meter"><span>Similarity hidden — click Check result</span></div>}
         <div className="live" role="status">{stage===2?"Ready to check. Image and settings match.":matches+" / "+goal.length+" settings matched"}</div>
         {controls[id].map(([name,min,max],i)=><label className="setting" key={name}>{name}{Array.isArray(min)?<select value={p[i]} onChange={e=>update(i,min[e.target.selectedIndex])}>{min.map(x=><option key={x}>{x}</option>)}</select>:min===undefined?<input type="checkbox" checked={!!p[i]} onChange={e=>update(i,e.target.checked)}/>:<><strong>{p[i]}</strong><input type="range" min={min} max={max} value={p[i]} onChange={e=>update(i,+e.target.value)}/></>}</label>)}
         {id===7&&<div className="row"><div className="stencil" style={{gridTemplateColumns:"repeat("+p[2]+",1fr)"}}>{Array.from({length:p[2]*p[2]},(_,i)=>{const r=p[2]>>1,x=i%p[2]-r,y=Math.floor(i/p[2])-r;return <i key={i} className={p[1]==="Square"||p[1]==="Cross"&&(x===0||y===0)||p[1]==="Disk"&&x*x+y*y<=r*r?"lit":""}/>})}</div><span>{p[2]} × {p[2]} {p[1]}</span></div>}
