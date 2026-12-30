@@ -42,7 +42,8 @@ export default function Game({id,stats,save}){
   const match=100*(1-diff/(255*256*256*3));
   const matches=options.filter((_,j)=>p[j]===goal[j]).length,stage=wrong<0&&!diff?2:matches>0?1:0;
   function check(){SC(true);
-    if(wrong>=0||diff)return M("Not complete yet — the mission counts only on an exact match. "+(wrong<0?"Compare the result again.":(typeof goal[wrong]==="number"&&!Array.isArray(controls[id][wrong][1])?(p[wrong]<goal[wrong]?"Increase ":"Decrease "):"Change ")+options[wrong]+". "+tasks[id][level]));
+    // 96% similarity or above completes the mission; exact settings not required.
+    if(match<96)return M("Not complete yet — reach at least 96% similarity (you are at "+match.toFixed(1)+"%). "+(wrong<0?"Compare the result again.":(typeof goal[wrong]==="number"&&!Array.isArray(controls[id][wrong][1])?(p[wrong]<goal[wrong]?"Increase ":"Decrease "):"Change ")+options[wrong]+". "+tasks[id][level]));
     const score=100+level*50-hint*10;save({...stats,last:[id,level],scores:{...stats.scores,[key]:Math.max(stats.scores?.[key]||0,score)}}).catch(()=>{});W(score)
   }
   function point(e){const r=e.currentTarget.getBoundingClientRect(),x=Math.max(0,Math.min(255,Math.floor(256*(e.clientX-r.left)/Math.max(1,r.width)))),y=Math.max(0,Math.min(255,Math.floor(256*(e.clientY-r.top)/Math.max(1,r.height)))),i=4*(y*256+x);I("("+x+", "+y+") RGB "+(before?source:my).slice(i,i+3).join(" · "))}
@@ -73,7 +74,7 @@ export default function Game({id,stats,save}){
         <div className="miniresult"><Frame data={my} title="Result"/><Frame data={target} title="Target"/><span>{checked?(diff?Math.min(99.9,match):100).toFixed(1)+"%":"?"}</span></div>
         <small>Mission 0{level+1} / 03 · {100+level*50-hint*10} XP</small>
         <div className="stepsBar">{["Tune controls","Match target","Check result"].map((s,i)=><span key={s} className={i<=stage?"lit":""}><b>{i<stage?"✓":i+1}</b>{s}</span>)}</div>
-        <h3>{lessons[id][0]}</h3><p>{tasks[id][level]} Match the reference result.</p>
+        <h3>{lessons[id][0]}</h3><p>{tasks[id][level]} Reach at least 96% similarity to complete the mission.</p>
         {checked?<div className="meter"><motion.i animate={{width:match+"%"}} transition={{duration:quiet?0:.18}}/><span>{diff?Math.min(99.9,match).toFixed(1):100}% similar</span></div>:<div className="meter"><span>Similarity hidden — click Check result</span></div>}
         <div className="live" role="status">{stage===2?"Ready to check. Image and settings match.":matches+" / "+goal.length+" settings matched"}</div>
         {controls[id].map(([name,min,max],i)=><label className="setting" key={name}>{name}{Array.isArray(min)?<select value={p[i]} onChange={e=>update(i,min[e.target.selectedIndex])}>{min.map(x=><option key={x}>{x}</option>)}</select>:min===undefined?<input type="checkbox" checked={!!p[i]} onChange={e=>update(i,e.target.checked)}/>:<><strong>{p[i]}</strong><input type="range" min={min} max={max} value={p[i]} onChange={e=>update(i,+e.target.value)}/></>}</label>)}
@@ -84,7 +85,7 @@ export default function Game({id,stats,save}){
         <p role="status">{note}</p><button className="primary" onClick={check}><Check/> Check result</button>
       </aside>
     </motion.div>
-    {won>0&&<Popup title="Mission complete" close={()=>W(0)}><div className="reward"><motion.div initial={quiet?false:{scale:.4,rotate:-25}} animate={{scale:1,rotate:0}}><Trophy size={52}/></motion.div><small>{titles[id]} · {levels[level]}</small><h2><Counter value={won}/> XP</h2><p>Exact match · Badge earned</p></div><p>{lessons[id][1]}</p><div className="row"><button onClick={()=>reset()}>Replay</button>{level<2?<button className="primary" onClick={()=>{reset(level+1);save({...stats,last:[id,level+1]}).catch(()=>{})}}>Next mission</button>:<a className="primary btn" href="#dashboard">Dashboard</a>}</div></Popup>}
+    {won>0&&<Popup title="Mission complete" close={()=>W(0)}><div className="reward"><motion.div initial={quiet?false:{scale:.4,rotate:-25}} animate={{scale:1,rotate:0}}><Trophy size={52}/></motion.div><small>{titles[id]} · {levels[level]}</small><h2><Counter value={won}/> XP</h2><p>{diff?Math.min(99.9,match).toFixed(1)+"% similar":"Exact match"} · Badge earned</p></div><p>{lessons[id][1]}</p><div className="row"><button onClick={()=>reset()}>Replay</button>{level<2?<button className="primary" onClick={()=>{reset(level+1);save({...stats,last:[id,level+1]}).catch(()=>{})}}>Next mission</button>:<a className="primary btn" href="#dashboard">Dashboard</a>}</div></Popup>}
   </main>
 }
 function Inspector({source,my,target,pinned}){const [goal,set]=state(false);return <div className="inspector"><div className="row"><button aria-pressed={!goal} onClick={()=>set(false)}>Original</button><button aria-pressed={goal} onClick={()=>set(true)}>{pinned?"Pinned map":"Target"}</button><span>vs. your result</span></div><Compare a={goal?target:source} b={my} left={goal?(pinned?"Pinned":"Target"):"Original"} right="Result"/></div>}
