@@ -14,7 +14,7 @@ import histogram_hacker as hist
 import morphology_rescue as morph
 import filter_rescue as filt
 import edge_hunter as edge
-import image_resurrection as sharpen
+import frequency_master as freq
 
 results=[]
 def check(name, condition):
@@ -97,28 +97,27 @@ canny=edge.process(gray(step),['Canny',110])[:,:,0]
 # Exclude boundary padding; each interior row has one edge, never far from step.
 check('Edge Hunter Advanced',np.all(np.count_nonzero(canny[1:-1],axis=1)==1) and np.all(canny[:,:7]==0) and np.all(canny[:,11:]==0) and set(np.unique(canny))=={0,255})
 
-# SHARPENING: single additive 20-gray-level impulse on a flat field.
-image=np.full((19,19,3),100,dtype=np.uint8);image[9,9]=120
-def gaussian_sample(y,x):
-    dy=y-9;dx=x-9
-    return 100+(20*gaussian_weight(5,dy,dx) if abs(dy)<=2 and abs(dx)<=2 else 0)
-expected=np.zeros_like(image)
-for y in range(19):
-    for x in range(19):
-        a=int(image[y,x,0]);b=gaussian_sample(y,x)
-        expected[y,x]=clip_scalar((a+.65*(a-b)-128)*1.2+128)
-check('Image Resurrection Beginner',np.array_equal(sharpen.process(image,['Unsharp mask',65,120]),expected))
-expected=np.zeros_like(image)
-for y in range(19):
-    for x in range(19):
-        a=int(image[y,x,0]);d=80 if (y,x)==(9,9) else -20 if abs(y-9)+abs(x-9)==1 else 0
-        expected[y,x]=clip_scalar((a+d-128)*1.4+128)
-check('Image Resurrection Intermediate',np.array_equal(sharpen.process(image,['Laplacian',100,140]),expected))
-expected=np.zeros_like(image)
-for y in range(19):
-    for x in range(19):
-        a=int(image[y,x,0]);expected[y,x]=clip_scalar(1.5*a-gaussian_sample(y,x))
-check('Image Resurrection Advanced',np.array_equal(sharpen.process(image,['High boost',50,100]),expected))
+# FREQUENCY: 256x256 field with a smooth gradient plus fine checker detail,
+# checked against an independent FFT/mask/inverse-FFT calculation.
+yy,xx=np.mgrid[:256,:256]
+field=np.clip(90+xx//3+((xx+yy)%2)*36,0,255).astype(np.uint8)
+image=gray(field)
+spectrum=np.fft.fftshift(np.fft.fft2(field.astype(np.float32)))
+distance=np.sqrt((yy-128)**2+(xx-128)**2)
+# Beginner: log magnitude spectrum, dimmed outside the radius-24 guide circle.
+magnitude=np.log1p(np.abs(spectrum));magnitude=magnitude/magnitude.max()*255
+magnitude=np.where(distance<=24,magnitude,magnitude*0.3)
+magnitude[np.abs(distance-24)<=1]=255
+check('Frequency Master Beginner',np.array_equal(
+    freq.process(image,['Fourier Spectrum',24]),gray(clipped(magnitude))))
+# Intermediate: ideal low-pass keeps only bins within radius 14.
+low=np.fft.ifft2(np.fft.ifftshift(spectrum*(distance<=14))).real
+check('Frequency Master Intermediate',np.array_equal(
+    freq.process(image,['Ideal Low-Pass Filter',14]),gray(clipped(low))))
+# Advanced: ideal high-pass keeps bins beyond radius 24, shown around mid-gray.
+high=np.fft.ifft2(np.fft.ifftshift(spectrum*(distance>24))).real+128
+check('Frequency Master Advanced',np.array_equal(
+    freq.process(image,['Ideal High-Pass Filter',24]),gray(clipped(high))))
 
 # Numerical quality measure sanity checks.
 mse,psnr,ssim=filt.metrics(np.zeros((2,2,3),np.uint8),np.full((2,2,3),10,np.uint8))

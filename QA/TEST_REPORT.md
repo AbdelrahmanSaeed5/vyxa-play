@@ -16,7 +16,7 @@ Tests were performed on the published website as a guest, not a user's registere
 | Morphology Rescue | PASS | PASS | PASS |
 | Filter Rescue | PASS | PASS | PASS |
 | Edge Hunter | PASS | PASS | PASS |
-| Image Resurrection | PASS | PASS | PASS |
+| Frequency Master | PASS | PASS | PASS |
 
 **21/21 completed, and 7/7 games showed 3/3 missions.** The dashboard retained this progress after a reload. Wrong answers/settings were rejected.
 

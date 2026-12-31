@@ -16,7 +16,7 @@ PASS Filter Rescue Advanced
 PASS Edge Hunter Beginner
 PASS Edge Hunter Intermediate
 PASS Edge Hunter Advanced
-PASS Image Resurrection Beginner
-PASS Image Resurrection Intermediate
-PASS Image Resurrection Advanced
+PASS Frequency Master Beginner
+PASS Frequency Master Intermediate
+PASS Frequency Master Advanced
 NUMERICAL REFERENCE CHECKS: 21/21 PASS
