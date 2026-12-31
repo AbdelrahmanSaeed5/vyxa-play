@@ -1,4 +1,4 @@
-export const pythonFiles: Record<number,string> = {12:"secret_signal",1:"color_lab",3:"histogram_hacker",7:"morphology_rescue",5:"filter_rescue",6:"edge_hunter",8:"image_resurrection"};
+export const pythonFiles: Record<number,string> = {12:"secret_signal",1:"color_lab",3:"histogram_hacker",7:"morphology_rescue",5:"filter_rescue",6:"edge_hunter",8:"frequency_master"};
 const files=["common",...Object.values(pythonFiles),"runtime"];
 const CDN="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/";
 let python:any, pending:Promise<any>|null=null, funcs:any={};

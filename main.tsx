@@ -367,7 +367,7 @@ function Landing({ stats }) {
           {[0, 1].map((copy) => (
             <span key={copy}>
               BIT PLANES ✦ COLOR MODELS ✦ HISTOGRAMS ✦ MORPHOLOGY ✦ FILTERS ✦
-              EDGE DETECTION ✦ SHARPENING ✦ PYTHON IN YOUR BROWSER ✦&nbsp;
+              EDGE DETECTION ✦ FREQUENCY FILTERING ✦ PYTHON IN YOUR BROWSER ✦&nbsp;
             </span>
           ))}
         </div>

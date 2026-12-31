@@ -6,8 +6,8 @@ sys.path.insert(0,'public/python')
 import runtime
 games=json.loads(subprocess.check_output(['node','--input-type=module','-e','import {targets} from "./lessons.ts"; console.log(JSON.stringify(Object.fromEntries(Object.entries(targets))))']))
 a=np.array(ImageOps.fit(Image.open('public/hero.webp').convert('RGBA'),(256,256)))
-names={12:'SECRET SIGNAL',1:'COLOR LAB',3:'HISTOGRAM HACKER',7:'MORPHOLOGY RESCUE',5:'FILTER RESCUE',6:'EDGE HUNTER',8:'IMAGE RESURRECTION'}
-titles={12:['Scan bit 5 for a symbol','Reveal a code in the LSB','Retain the four MSB planes'],1:['Isolate the red channel','RGB to CMY','Weighted grayscale'],3:['Brightness offset','Contrast expansion','CDF equalization'],7:['Dilation','Opening','Closing'],5:['Salt-and-pepper / Median','Gaussian noise / Gaussian','Median 7 x 7'],6:['Prewitt gradient','Laplacian derivative','Canny detector'],8:['Unsharp masking','Laplacian sharpening','High-boost sharpening']}
+names={12:'SECRET SIGNAL',1:'COLOR LAB',3:'HISTOGRAM HACKER',7:'MORPHOLOGY RESCUE',5:'FILTER RESCUE',6:'EDGE HUNTER',8:'FREQUENCY MASTER'}
+titles={12:['Scan bit 5 for a symbol','Reveal a code in the LSB','Retain the four MSB planes'],1:['Isolate the red channel','RGB to CMY','Weighted grayscale'],3:['Brightness offset','Contrast expansion','CDF equalization'],7:['Dilation','Opening','Closing'],5:['Salt-and-pepper / Median','Gaussian noise / Gaussian','Median 7 x 7'],6:['Prewitt gradient','Laplacian derivative','Canny detector'],8:['Fourier spectrum, radius 24','Ideal low-pass, radius 14','Ideal high-pass, radius 24']}
 font='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf';bold='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
 def im(data): return Image.frombytes('RGBA',(256,256),data).convert('RGB')
 def label(draw,xy,t,size=16,fill='#b1cbdc',f=font):draw.text(xy,t,font=ImageFont.truetype(f,size),fill=fill)

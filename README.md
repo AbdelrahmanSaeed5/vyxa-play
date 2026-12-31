@@ -39,7 +39,7 @@ The game algorithms are grouped in `public/python/`:
 | Morphology Rescue | morphology_rescue.py | Erosion, dilation, opening, closing |
 | Filter Rescue | filter_rescue.py | Mean, median, Gaussian, min/max, noise and image metrics |
 | Edge Hunter | edge_hunter.py | Sobel, Prewitt, Roberts, Laplacian and Canny |
-| Image Resurrection | image_resurrection.py | Unsharp mask, Laplacian and high-boost sharpening |
+| Frequency Master | frequency_master.py | Fourier spectrum, ideal low-pass and high-pass filtering |
 
 `common.py` implements shared array and kernel helpers; `runtime.py` bridges the Python functions to browser RGBA buffers. No machine learning, deep learning, recognition or object classification libraries are used. Browser-side rendering, file selection, image decoding/resizing, navigation and XP are web UI tasks.
 
