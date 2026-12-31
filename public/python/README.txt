@@ -11,7 +11,7 @@ Study order:
 4. morphology_rescue.py — threshold and morphology
 5. filter_rescue.py — noise, mean, median, Gaussian, min/max, quality metrics
 6. edge_hunter.py — Sobel, Prewitt, Roberts, Laplacian and Canny
-7. image_resurrection.py — unsharp masking, Laplacian and high boost
+7. frequency_master.py — Fourier spectrum, ideal low-pass and high-pass filtering
 
 Local example:
   python -m pip install -r requirements.txt

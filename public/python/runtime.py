@@ -1,7 +1,7 @@
 """Bridge for the web UI. Actual image processing is implemented in Python."""
 import numpy as np
-import secret_signal, color_lab, histogram_hacker, morphology_rescue, filter_rescue, edge_hunter, image_resurrection
-GAMES={12:secret_signal,1:color_lab,3:histogram_hacker,7:morphology_rescue,5:filter_rescue,6:edge_hunter,8:image_resurrection}
+import secret_signal, color_lab, histogram_hacker, morphology_rescue, filter_rescue, edge_hunter, frequency_master
+GAMES={12:secret_signal,1:color_lab,3:histogram_hacker,7:morphology_rescue,5:filter_rescue,6:edge_hunter,8:frequency_master}
 def decode(data):
     return np.frombuffer(data,dtype=np.uint8).reshape(256,256,4)[...,:3].copy()
 def encode(rgb):
